@@ -1,0 +1,44 @@
+{
+  "name": "trabalho-mvc",
+  "version": "1.0.0",
+  "description": "Skeleton MVC (Express) para separar Front e Back",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "db:migrate": "node ./db/migrate.js",
+    "ai:server:linux": "bash ./scripts/llama-linux.sh",
+    "ai:server:win": "scripts\\llama-win.bat",
+    "ai:smoke": "node ./app/ai/_smoke.js",
+    "ai:migrate": "psql \"$DATABASE_URL\" -f ./db/migrations/20251110_ai_pgvector.sql",
+    "ai:ingest": "node ./app/ai/ingest.js --dir=./public/receitas --source=site",
+    "ai:test:search": "node -e \"(async()=>{require('dotenv').config();const ai=require('./app/ai/llamaClient');const store=require('./app/ai/vectorStore');const q=process.env.AI_TEST_QUERY||'bolo de cenoura';const [v]=await ai.embed([q]);const rows=await store.similaritySearch({queryEmbedding:v,k:5});console.log('\\n[query]',q);for(const r of rows){console.log('-',r.distance.toFixed(4),r.title,'|',r.path,'#',r.chunkIndex);}process.exit(0)})().catch(e=>{console.error(e);process.exit(1);})\""
+  },
+  "keywords": [
+    "express",
+    "mvc",
+    "skeleton"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "compression": "^1.8.1",
+    "connect-sqlite3": "^0.9.16",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.16.3",
+    "uuid": "^13.0.0",
+    "validator": "^13.15.15"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

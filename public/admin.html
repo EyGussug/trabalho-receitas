@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin • Usuários</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Admin • Usuários</h1>
+    <p id="admin-hello" class="auth-hint"></p>
+    <div class="chat-button">
+    <a href="/admin-insights.html" id="open-ia" class="btn primary" aria-label="Abrir página de análise por IA">
+  Abrir análise por IA
+</a>
+
+    </div>
+    <section class="grid-2">
+      <!-- FORM: criar -->
+      <form id="form-create" class="card" novalidate>
+        <h2>Novo usuário</h2>
+        <label>Nome <input name="name" type="text" required></label>
+        <label>E-mail <input name="email" type="email" required></label>
+        <label>Senha <input name="password" type="password" required minlength="6"></label>
+        <label>Papel
+          <select name="role">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Criar</button>
+      </form>
+
+      <!-- EDIT (rápido via prompts no JS) + busca -->
+      <div class="card">
+        <h2>Editar usuário</h2>
+        <div class="form-row">
+          <input id="search-q" type="text" placeholder="Buscar por nome ou e-mail...">
+          <button id="btn-search" class="btn" type="button">Buscar</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="admin-feedback" class="alert" hidden></div>
+
+    <table class="table">
+      <table class="table">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>E-mail</th>
+      <th>Papel</th>
+      <th>Criado em</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody id="users-tbody"></tbody>
+</table>
+
+      <tbody id="users-tbody"></tbody>
+    </table>
+  </main>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

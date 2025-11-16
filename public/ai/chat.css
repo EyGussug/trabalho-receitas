@@ -1,0 +1,11 @@
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; background:#0b0b0b; color:#f1f1f1;}
+.wrap { max-width: 880px; margin: 32px auto; padding: 0 16px; }
+#chat .box { background:#161616; border:1px solid #2b2b2b; border-radius:14px; padding:16px; margin:12px 0; }
+.user { border-color:#3f6; }
+.bot  { border-color:#69f; }
+small.muted { color:#aaa; }
+.sources a { color:#9cf; text-decoration:none; margin-right:10px; font-size: 12px; }
+.sources { margin-top:8px; }
+.input { display:flex; gap:8px; margin-top:16px; }
+.input input { flex:1; border-radius:12px; border:1px solid #333; padding:12px; background:#111; color:#eee; }
+.input button { border-radius:12px; padding:12px 16px; border:1px solid #333; background:#1e1e1e; color:#eee; cursor:pointer; }

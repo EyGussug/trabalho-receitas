@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Entrar ou Cadastrar — Receitinhas do Gussug</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+NSW:wght@100..400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Ajustes visuais específicos desta página, aproveitando o style.css do projeto */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .auth-tab {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .auth-tab[aria-selected="true"] {
+      border-color: transparent;
+      color: #fff;
+      background: linear-gradient(90deg, #6b1564, #c4641a);
+    }
+    .auth-wrapper { max-width: 720px; margin: 26px auto 60px; }
+    .auth-hint { color:#555; margin: 6px 0 14px; }
+    .form-row .password-wrap { position: relative; }
+    .toggle-pass {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: 0; cursor: pointer; font: inherit;
+      opacity: .8;
+    }
+    .divider {
+      display: flex; align-items: center; gap: 12px; color:#777; margin: 16px 0;
+    }
+    .divider::before, .divider::after { content:""; height:1px; background:#ddd; flex:1; }
+    .alert {
+      background: #fff3cd; border: 1px solid #ffeeba; color: #856404;
+      padding: 10px 12px; border-radius: 10px; margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Receitinhas do Gussug</h1>
+      <p>Faça login para salvar receitas e enviar avaliações</p>
+    </div>
+    <nav class="container" aria-label="Navegação principal">
+      <ul class="nav-list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="doces.html">Doces</a></li>
+        <li><a href="salgadas.html">Salgadas</a></li>
+        <li><a href="login.html" aria-current="page">Entrar</a></li>
+      </ul>
+    </nav>
+    <div class="acessibilidade container">
+      <button id="btn-font-plus" type="button">A+</button>
+      <button id="btn-font-minus" type="button">A−</button>
+      <button id="theme-toggle" class="btn-acess" type="button" aria-label="Alternar tema" title="Tema">🌙</button>
+    </div>
+  </header>
+
+  <main class="container auth-wrapper">
+    <section class="form-section" aria-labelledby="auth-title">
+      <h2 id="auth-title">Acesse sua conta ou crie uma nova</h2>
+
+      <!-- Tabs -->
+      <div class="auth-tabs" role="tablist" aria-label="Escolha entre login e cadastro">
+        <button id="tab-login" class="auth-tab" role="tab" aria-selected="true" aria-controls="panel-login">Entrar</button>
+        <button id="tab-register" class="auth-tab" role="tab" aria-selected="false" aria-controls="panel-register">Criar conta</button>
+      </div>
+
+      <!-- Painel: Login -->
+      <div id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form id="form-login" action="/api/auth/login" method="post" novalidate>
+          <input type="hidden" name="origin" value="site-gussug">
+          <div class="form-row">
+            <label for="login-email">E-mail *</label>
+            <input id="login-email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="login-pass">Senha *</label>
+            <div class="password-wrap">
+              <input id="login-pass" name="password" type="password" placeholder="••••••••" required minlength="6" autocomplete="current-password">
+              <button class="toggle-pass" type="button" data-target="login-pass" aria-label="Mostrar ou ocultar senha">👁</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label><input type="checkbox" id="login-remember"> Manter conectado</label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Entrar</button>
+          </div>
+          <p class="auth-hint">
+            <a id="link-forgot" href="#" role="button">Esqueci minha senha</a>
+          </p>
+          <div id="forgot-box" class="alert" hidden>
+            <label for="forgot-email">Informe seu e-mail:</label>
+            <input id="forgot-email" type="email" placeholder="voce@exemplo.com" autocomplete="email">
+            <button id="btn-forgot-submit" type="button" class="btn">Enviar link de reset</button>
+            <div id="forgot-feedback" class="alert" hidden></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Painel: Cadastro -->
+      <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form id="form-register" action="/api/auth/register" method="post" novalidate>
+          <input type="hidden" name="origin" value="site-gussug">
+          <div class="form-row">
+            <label for="reg-name">Nome *</label>
+            <input id="reg-name" name="name" type="text" placeholder="Ex.: Ana Clara" required minlength="2" maxlength="60" autocomplete="name">
+          </div>
+          <div class="form-row">
+            <label for="reg-email">E-mail *</label>
+            <input id="reg-email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="reg-pass">Senha *</label>
+            <div class="password-wrap">
+              <input id="reg-pass" name="password" type="password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="new-password">
+              <button class="toggle-pass" type="button" data-target="reg-pass" aria-label="Mostrar ou ocultar senha">👁</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="reg-pass2">Confirmar senha *</label>
+            <div class="password-wrap">
+              <input id="reg-pass2" name="password_confirm" type="password" placeholder="Repita a senha" required minlength="6" autocomplete="new-password">
+              <button class="toggle-pass" type="button" data-target="reg-pass2" aria-label="Mostrar ou ocultar senha">👁</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label><input type="checkbox" id="reg-terms" required> Eu li e aceito os termos </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Criar conta</button>
+          </div>
+          <div id="register-feedback" class="alert" hidden></div>
+        </form>
+      </div>
+
+      <div class="divider"></div>
+    </section>
+
+    <div class="back-home">
+      <a href="index.html" class="btn-voltar">← Voltar para a página inicial</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Receitinhas do Gussug Oficial</p>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="js/acessibilidade.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/theme.js" defer></script>
+</body>
+</html>

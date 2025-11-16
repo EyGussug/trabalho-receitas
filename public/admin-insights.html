@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Painel de Insights — Admin</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="ai-theme">
+  <header class="topbar">
+    <nav class="container nav">
+      <a href="/index.html" class="brand">Receitas</a>
+      <div class="spacer"></div>
+      <a href="/admin.html" class="btn">Admin</a>
+      <button id="btn-logout" class="btn btn-ghost">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container pad-y">
+    <h1 class="h1">Insights de IA (somente receitas internas)</h1>
+
+    <section class="panel row gap">
+      <button id="btn-recompute" class="btn primary">Recalcular insights</button>
+      <small id="recompute-status" class="muted"></small>
+    </section>
+
+    <!-- VISÃO GERAL -->
+    <section>
+      <h2 class="h2">Saúde das receitas</h2>
+      <div id="cards" class="cards-grid"></div>
+    </section>
+
+    <!-- COMPARADOR -->
+    <section class="pad-y">
+      <h2 class="h2">Comparador lado a lado</h2>
+      <div class="row gap">
+        <label>Receita A:
+          <select id="selA"></select>
+        </label>
+        <label>Receita B:
+          <select id="selB"></select>
+        </label>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h3 id="titleA" class="h3">—</h3>
+          <canvas id="histA" width="520" height="260" aria-label="Histograma A"></canvas>
+          <canvas id="seriesA" width="520" height="260" aria-label="Série A"></canvas>
+          <div id="intentsA" class="intent-box"></div>
+        </div>
+        <div class="compare-col">
+          <h3 id="titleB" class="h3">—</h3>
+          <canvas id="histB" width="520" height="260" aria-label="Histograma B"></canvas>
+          <canvas id="seriesB" width="520" height="260" aria-label="Série B"></canvas>
+          <div id="intentsB" class="intent-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETALHE DE UMA RECEITA -->
+    <section class="pad-y">
+      <h2 class="h2">Detalhes por receita</h2>
+      <div id="detail" class="detail"></div>
+    </section>
+  </main>
+
+  <script src="/js/admin-insights.js"></script>
+</body>
+</html>

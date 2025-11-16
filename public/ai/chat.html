@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-br">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot de Receitas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light dark }
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;display:flex;flex-direction:column;height:100vh}
+  header{padding:12px 16px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #0003}
+  .wrap{max-width:1100px;margin:0 auto;width:100%}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid #0003;border-radius:10px;overflow:hidden}
+  .seg button{padding:.5rem .9rem;border:0;background:transparent;cursor:pointer;font-weight:600}
+  .seg button[aria-pressed="true"]{background:#0ea5e9;color:#fff}
+  .fld{display:flex;gap:8px;align-items:center}
+  .fld input{padding:.5rem .7rem;border:1px solid #0003;border-radius:8px;min-width:280px}
+  .fld label{font-size:.95rem;opacity:.85}
+  main{flex:1;display:flex;flex-direction:column}
+  #chatlog{flex:1;overflow:auto;padding:16px}
+  #composer{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #0003}
+  #composer textarea{flex:1;min-height:48px;max-height:240px;padding:.7rem;border:1px solid #0003;border-radius:10px;resize:vertical}
+  #send{padding:.7rem 1rem;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:700;cursor:pointer}
+  .msg{max-width:900px;margin:8px auto;padding:10px 12px;border-radius:10px}
+  .user{background:#2563eb22}
+  .bot{background:#00000008}
+  .meta{opacity:.7;font-size:.85rem;margin-top:4px}
+  @media (max-width:640px){ .fld input{min-width:200px} }
+</style>
+<body>
+  <header>
+    <div class="wrap row" style="justify-content:space-between;width:100%">
+      <div class="row">
+        <strong>Chatbot de Receitas</strong>
+        <div class="seg" role="tablist" aria-label="Modo do Chat">
+          <button id="mode-support" role="tab" aria-selected="true" aria-pressed="true" data-mode="support">Perguntas</button>
+          <button id="mode-suggest" role="tab" aria-selected="false" aria-pressed="false" data-mode="suggest">Sugestões</button>
+        </div>
+      </div>
+      <div class="row" id="ingredients-bar" hidden>
+        <div class="fld">
+          <label for="ingredients">Ingredientes:</label>
+          <input id="ingredients" type="text" placeholder="ex.: ovos, leite, cenoura, óleo">
+        </div>
+        <div class="fld">
+          <input id="allow-external" type="checkbox" aria-label="Incluir receitas externas">
+          <label for="allow-external">Incluir receitas externas</label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="chatlog" aria-live="polite" aria-label="Mensagens do chat"></div>
+  </main>
+
+  <footer id="composer">
+    <textarea id="msg" placeholder="Faça uma pergunta sobre as receitas…" autocomplete="off"></textarea>
+    <button id="send">Enviar</button>
+  </footer>
+
+  <script src="/ai/js/chat.js" defer></script>
+</body>
+</html>

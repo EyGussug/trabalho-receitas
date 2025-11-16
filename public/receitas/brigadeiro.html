@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"> <!-- Define quais caracteres vai dar pra representar de idiomas diferentes e os parametros para responsividade no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Gussug cozinha</title>
+
+  <!-- Importa o arquivo Style  e uma fonte do google fonts pra usar no sitezinho -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+NSW:wght@100..400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <!-- Cabeçalho principal do site -->
+  <header>
+    <div class="container">
+      <h1> Receitinhas do Gussug </h1> <!-- Título principal do site -->
+      <p>Minhas melhores receitas, do jeitinho que eu faço</p>
+    </div>
+    <div class="acessibilidade container">
+<button id="font-plus" class="btn-acess">A+</button>
+<button id="font-minus" class="btn-acess">A−</button>
+<button id="theme-toggle" class="btn-acess" type="button" aria-label="Alternar tema" title="Tema">🌙</button>
+<a class="btn-login" href="../login.html">Entrar</a>
+</div>
+<button id="bell">🔔</button>
+<div id="notif-pop" class="hidden"></div>
+<script src="/js/notifs.js"></script>
+
+  </header>
+  
+<!-- BARRA DE PESQUISA CENTRALIZADA (ainda vai ter em cada uma das receitas) -->
+<div class="search-container">
+  <form action="/search" method="GET">
+    <input type="text" id="search-bar" name="q" placeholder="Buscar receitas...">
+    <button type="submit"><img src="../Imagens/pesquisa.png" alt="Buscar"></button>
+  </form>
+</div>
+  
+<!-- Área da receita em si:-->
+<main class="container">
+    <article class="recipe">
+      <header class="recipe-header">
+        <h2 class="recipe-title">Brigadeiro de colher</h2>
+        <div class="recipe-meta">
+          <span>Tempo de preparo: <time datetime="PT15M">30 min</time></span>
+          <span>Rende: 10 porções</span>
+        </div>
+        <figure class="recipe-figure">
+          <img src="../Imagens/brigadeiro.jpeg" alt="Brigadeiro" loading="lazy">
+          <figcaption>Cremoso e docinho, perfeito para adocicar a rotina corrida UwU</figcaption>
+        </figure>
+      </header>
+
+      <section class="recipe-section">
+        <h3>Ingredientes</h3>
+
+        <h4>Para o brigadeiro</h4>
+       <ul>
+          <li>3 colheres (sopa) de margarina</li>
+          <li>1 caixa de leite condensado</li>
+          <li>3 colheres (sopa) de chocolate em pó 50%</li>
+          <li>Pitadinha de sal</li>
+        </ul>
+      </section>
+
+<!-- Modo de preparo -->
+ <section class="recipe-section">
+        <h3>Modo de preparo</h3>
+
+        <h4>Massa</h4>
+        <ol>
+          <li>Numa panela, o leite condensado, a margarina e o chocolate</li>
+          <li>Mexa em fogo baixo até o ponto de brigadeiro, quando começar a desgrudar da panela (não pare de mexer)</li>
+          <li>Quando atingir o ponto, desligue o fogo e reserve o brigadeiro</li>
+          <li>Jogue uma pitadinha de sal pra poder evidenciar o sabor</li>
+          <li>Em um prato untado com um pouco de margarina, despeje o brigadeiro</li>
+          <li>Leve o brigadeiro à geladeira por pelo menos 2 horas</li>
+        </ol>
+
+
+        <div class="recipe-video">
+          <video controls width="100%">
+            <source src=../Vídeos/VídeoTeste.mp4 type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+
+        <aside class="recipe-tip">
+          <strong>Dica:</strong> Pode comer assim que terminar a receita com o brigadeiro quente mesmo, mas ele fica bem mais gostoso gelado ;3
+        </aside>
+
+    <input type="hidden" name="recipe" value="Brigadeiro"> 
+    <!-- Parte da avaliação -->
+<div id="rating" data-recipe-id="18">
+  <div class="stars">
+    <span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span>
+    <span data-s="4">★</span><span data-s="5">★</span>
+  </div>
+  <small class="agg">média: -- (0 avaliações)</small>
+</div>
+
+<div id="comments" data-recipe-id="18">
+  <form id="cform">
+    <textarea name="body" rows="3" placeholder="Deixe seu feedback"></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <ul id="clist"></ul>
+</div>
+
+<script src="/js/rating.js"></script>
+<script src="/js/comments.js"></script>
+
+  <!-- Botão para voltar para a página inicial -->
+  <div class="back-home">
+  <a href="../index.html" class="btn-voltar">← Voltar para a página inicial</a>
+  </div>
+  <!-- Rodapé do site -->
+  <footer>
+    <p>© 2025 Receitinhas do Gussug Oficial</p>
+  </footer>
+
+<!-- Scripts do site -->
+<script src="../js/search.js"></script>
+<script src="/js/acessibilidade.js"></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/auth-nav.js" defer></script>
+</body>
+</html>

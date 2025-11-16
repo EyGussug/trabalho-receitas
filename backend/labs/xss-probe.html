@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Lab XSS</title>
+<h1>Lab XSS</h1>
+<input id="payload" size="60" value="<img src=x onerror=alert('XSS')>">
+<button id="seguro">textContent (seguro)</button>
+<button id="perigo">innerHTML (NÃO faça)</button>
+<div><b>Seguro:</b> <span id="out-safe" style="border:1px solid #ccc;padding:6px"></span></div>
+<div><b>Perigoso:</b> <span id="out-unsafe" style="border:1px solid #fcc;padding:6px"></span></div>
+<script>
+const $=id=>document.getElementById(id);
+$('seguro').onclick=()=>{$('out-safe').textContent=$('payload').value;}
+$('perigo').onclick=()=>{$('out-unsafe').innerHTML=$('payload').value;}
+</script>

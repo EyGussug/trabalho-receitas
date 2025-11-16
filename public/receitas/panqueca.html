@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"> <!-- Define quais caracteres vai dar pra representar de idiomas diferentes e os parametros para responsividade no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Gussug cozinha</title>
+
+  <!-- Importa o arquivo Style  e uma fonte do google fonts pra usar no sitezinho -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+NSW:wght@100..400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <!-- Cabeçalho principal do site -->
+  <header>
+    <div class="container">
+      <h1> Receitinhas do Gussug </h1> <!-- Título principal do site -->
+      <p>Minhas melhores receitas, do jeitinho que eu faço</p>
+    </div>
+  <div class="acessibilidade container">
+  <button id="font-plus" class="btn-acess">A+</button>
+  <button id="font-minus" class="btn-acess">A−</button>
+  <button id="theme-toggle" class="btn-acess" type="button" aria-label="Alternar tema" title="Tema">🌙</button>
+  <a class="btn-login" href="../login.html">Entrar</a>
+  </div>
+  <button id="bell">🔔</button>
+<div id="notif-pop" class="hidden"></div>
+<script src="/js/notifs.js"></script>
+
+  </header>
+  
+<!-- BARRA DE PESQUISA CENTRALIZADA (ainda vai ter em cada uma das receitas) -->
+<div class="search-container">
+  <form action="/search" method="GET">
+    <input type="text" id="search-bar" name="q" placeholder="Buscar receitas...">
+    <button type="submit"><img src="../Imagens/pesquisa.png" alt="Buscar"></button>
+  </form>
+</div>
+  
+<!-- Área da receita em si:-->
+<main class="container">
+    <article class="recipe">
+      <header class="recipe-header">
+        <h2 class="recipe-title">Panquecas americanas, PENSA NUMA MACIEZ</h2>
+        <div class="recipe-meta">
+          <span>Tempo de preparo: <time datetime="PT15M">40 min</time></span>
+          <span>Rende: 8 porções</span>
+        </div>
+        <figure class="recipe-figure">
+          <img src=../Imagens/Panqueca.jpg alt="Panqueca" loading="lazy">
+          <figcaption>Fofinhas e macias, perfeitas para o café da manhã dos sonhos :3</figcaption>
+        </figure>
+      </header>
+
+      <section class="recipe-section">
+        <h3>Ingredientes</h3>
+
+        <h4>Para a panqueca</h4>
+        <ul>
+          <li>1 + 1/4 xícara (chá) de farinha de trigo</li>
+          <li>2 ovos</li>
+          <li>1 xícara (chá) de leite</li>
+          <li>2 colheres(sopa) de manteiga</li>
+          <li>2 colheres (sopa) de açúcar</li>
+          <li>3 colheres (sopa) de fermento químico</li>
+          <li>1 colher (sopa) de essência de baunilha</li>
+          <li>Pitada de sal</li>
+          <li>Óleo</li>
+        </ul>
+      </section>
+
+<!-- Modo de preparo -->
+ <section class="recipe-section">
+        <h3>Modo de preparo</h3>
+
+        <h4>Massa</h4>
+        <ol>
+          <li>Derreta a manteiga num microondas</li>
+          <li>Num recepiente, despeje o leite, a manteiga e os ovos. Misture bem</li>
+          <li>Em outro recepiente, peneire a farinha e adicione uma pitada de sal e o açucar</li>
+          <li>Junte os molhados aos secos e misture bem com um fouet até ficar uma massa homogênea</li>
+          <li>Adicione a baunilha e o fermento, depois mexa delicadamente</li>
+        </ol>
+
+        <h4>Cozinhando as panquecas</h4>
+        <ol>
+          <li>Numa frigideira quente em fogo baixo, adicione um fiozinho de óleo</li>
+          <li>Despeje a quantidade necessária de massa para obter uma panqueca do tamanho desejado</li>
+          <li>Espere a massa formar bolhinhas, as quais após estourarem indicarão que estão prontas para serem viradas</li>
+          <li>Vire a panqueca e deixe dourar mais um pouco</li>
+        </ol>
+
+        <div class="recipe-video">
+          <video controls width="100%">
+            <source src=../Vídeos/VídeoTeste.mp4 type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+
+        <aside class="recipe-tip">
+          <strong>Dica:</strong> Utilize caramelo ou mel como cobertura, fica bem gostoso UwU
+        </aside>
+
+    <input type="hidden" name="recipe" value="Panqueca americana"> 
+    <!-- Área da avaliação-->
+<div id="rating" data-recipe-id="24">
+  <div class="stars">
+    <span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span>
+    <span data-s="4">★</span><span data-s="5">★</span>
+  </div>
+  <small class="agg">média: -- (0 avaliações)</small>
+</div>
+
+<div id="comments" data-recipe-id="24">
+  <form id="cform">
+    <textarea name="body" rows="3" placeholder="Deixe seu feedback"></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <ul id="clist"></ul>
+</div>
+
+<script src="/js/rating.js"></script>
+<script src="/js/comments.js"></script>
+
+  <!-- Botão para voltar para a página inicial -->
+  <div class="back-home">
+  <a href="../index.html" class="btn-voltar">← Voltar para a página inicial</a>
+  </div>
+  <!-- Rodapé do site -->
+  <footer>
+    <p>© 2025 Receitinhas do Gussug Oficial</p>
+  </footer>
+<!-- Scripts do site -->
+<script src="../js/search.js"></script>
+<script src="/js/acessibilidade.js"></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/auth-nav.js" defer></script>
+</body>
+</html>

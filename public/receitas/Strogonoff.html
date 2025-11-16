@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"> <!-- Define quais caracteres vai dar pra representar de idiomas diferentes e os parametros para responsividade no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Gussug cozinha</title>
+
+  <!-- Importa o arquivo Style  e uma fonte do google fonts pra usar no sitezinho -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+NSW:wght@100..400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <!-- Cabeçalho principal do site -->
+  <header>
+    <div class="container">
+      <h1> Receitinhas do Gussug </h1> <!-- Título principal do site -->
+      <p>Minhas melhores receitas, do jeitinho que eu faço</p>
+    </div>
+  <div class="acessibilidade container">
+  <button id="font-plus" class="btn-acess">A+</button>
+  <button id="font-minus" class="btn-acess">A−</button>
+  <button id="theme-toggle" class="btn-acess" type="button" aria-label="Alternar tema" title="Tema">🌙</button>
+  <a class="btn-login" href="../login.html">Entrar</a>
+  </div>
+  <button id="bell">🔔</button>
+<div id="notif-pop" class="hidden"></div>
+<script src="/js/notifs.js"></script>
+
+  </header>
+  
+<!-- BARRA DE PESQUISA CENTRALIZADA (ainda vai ter em cada uma das receitas) -->
+<div class="search-container">
+  <form action="/search" method="GET">
+    <input type="text" id="search-bar" name="q" placeholder="Buscar receitas...">
+    <button type="submit"><img src="../Imagens/pesquisa.png" alt="Buscar"></button>
+  </form>
+</div>
+  
+<!-- Área da receita em si:-->
+<main class="container">
+    <article class="recipe">
+      <header class="recipe-header">
+        <h2 class="recipe-title">Estrogonofe de carne ou de frango</h2>
+        <div class="recipe-meta">
+          <span>Tempo de preparo: <time datetime="PT15M">40 min</time></span>
+          <span>Rende: 10 porções</span>
+        </div>
+        <figure class="recipe-figure">
+          <img src="../Imagens/estrogonofe.jpg" alt="Estrogonfe maneiro" loading="lazy">
+          <figcaption>Estrogonofe my beloved </figcaption>
+        </figure>
+      </header>
+
+      <section class="recipe-section">
+        <h3>Ingredientes</h3>
+
+        <h4>Para o estrogonofe</h4>
+        <ul>
+          <li>1 kg de peito de frango ou carne bovina (eu uso coxão mole geralmente)</li>
+          <li>1 caixa de creme de leite</li>
+          <li>300g de extrato de tomate</li>
+          <li>3 colheres (sopa) de ketchup</li>
+          <li>2 colheres (sopa) de molho shoyu caso seja frango ou molho inglês caso seja carne bovina</li>
+          <li>Temperos a gosto (eu geralmente uso páprica picante, chimichurri, sal e pimenta)</li>
+          <li>Azeite</li>
+          <li>5 dentes de alho triturados</li>
+          <li>1 cebola picada</li>
+          <li>1 pacote de champingon em conserva</li>
+        </ul>
+      </section>
+
+ <!-- Modo de preparo -->
+ <section class="recipe-section">
+        <h3>Modo de preparo</h3>
+        <h4>Frango</h4>
+        <ol>
+          <li>Numa panela quente em fogo médio adicione um bom fio de azeite e dore a cebola e o alho</li>
+          <li>Adicione o frango ou a carne e deixe dourar até ficar cozido</li>
+          <li>Escorra a água da conserva do champignon e corte em pedaços menores</li>
+          <li>Quando a carne estiver cozida, adicione o champignon e deixe refogar por alguns minutos</li>
+          <li>Venha com os molhos e temperos, mexendo eventualmente a panela</li>
+          <li>Adicione o creme de leite</li>
+          <li>Deixe em fogo baixo até reduzir bem, mexendo eventualmente</li>
+        </ol>
+        
+        <div class="recipe-video">
+          <video controls width="100%">
+            <source src=../Vídeos/VídeoTeste.mp4 type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+
+        <aside class="recipe-tip">
+          <strong>Dica:</strong> O champignon é uma ideia boa para dar um diferencial na receita, por causa da textura que ele adiciona :D
+        </aside>
+
+    <input type="hidden" name="recipe" value="Strogonoff"> 
+    <!-- Área da avaliação -->
+<div id="rating" data-recipe-id="26">
+  <div class="stars">
+    <span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span>
+    <span data-s="4">★</span><span data-s="5">★</span>
+  </div>
+  <small class="agg">média: -- (0 avaliações)</small>
+</div>
+
+<div id="comments" data-recipe-id="26">
+  <form id="cform">
+    <textarea name="body" rows="3" placeholder="Deixe seu feedback"></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <ul id="clist"></ul>
+</div>
+
+<script src="/js/rating.js"></script>
+<script src="/js/comments.js"></script>
+
+  <!-- Botão para voltar para a página inicial -->
+  <div class="back-home">
+  <a href="../index.html" class="btn-voltar">← Voltar para a página inicial</a>
+  </div>
+  <!-- Rodapé do site  -->
+  <footer>
+    <p>© 2025 Receitinhas do Gussug Oficial</p>
+  </footer>
+<!-- Scripts do site -->
+<script src="../js/search.js"></script>
+<script src="/js/acessibilidade.js"></script>
+<script src="../js/theme.js" defer></script>
+<script src="../js/auth-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# ======================
+# Node / dependências
+# ======================
+node_modules/
+backend/node_modules/
+public/node_modules/
+
+# ======================
+# Arquivos de ambiente
+# ======================
+.env
+.env.*
+backend/.env
+public/.env
+
+# ======================
+# Dados locais / temporários
+# ======================
+var/
+logs/
+*.log
+
+# Se body.json e cookies.txt forem só de teste/debug:
+body.json
+cookies.txt
+
+# ======================
+# Modelos de IA grandes
+# (baixados à parte em cada máquina)
+# ======================
+models/
+backend/models/
+
+# ======================
+# Arquivos de sistema/editor
+# ======================
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/

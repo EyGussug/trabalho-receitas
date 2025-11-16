@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"> <!-- Define quais caracteres vai dar pra representar de idiomas diferentes e os parametros para responsividade no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Receitas salgadas Gussug</title>
+
+  <!-- Importa o arquivo Style  e uma fonte do google fonts pra usar no sitezinho -->
+  <link rel="stylesheet" href="style.css"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+NSW:wght@100..400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <!-- Cabeçalho principal do site -->
+  <header>
+  <div class="container">
+    <h1> Receitas salgadas para todas as horas </h1>
+  </div>
+
+  <nav class="container" aria-label="Navegação principal">
+    <ul class="nav-list">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="doces.html">Doces</a></li>
+      <li><a href="salgadas.html" aria-current="page">Salgadas</a></li>
+      <li><a href="login.html">Entrar</a></li>
+    </ul>
+  </nav>
+<div class="acessibilidade container">
+  <button id="font-plus"  class="btn-acess" type="button">A+</button>
+  <button id="font-minus" class="btn-acess" type="button">A−</button>
+  <button id="theme-toggle" class="btn-acess" type="button" aria-label="Alternar tema" title="Tema">🌙</button>
+</div>
+
+  </header>
+
+  <!-- grade de cards -->
+  <main class="container">
+    <section class="recipes-grid" id="lista-salgadas">
+      <!-- Card 1 -->
+      <a class="card recipe-card" href=receitas/Fricasse.html>
+        <img src=Imagens/FricasseFrango.jpeg alt="Fricassê">
+        <div class="recipe-body">
+          <h2>Fricassê de frango</h2>
+          <p class="meta">⏱ 90 min • rende 10 porções</p>
+          <p class="desc">Uma refeição completa perfeita para o domingão</p>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a class="card recipe-card" href=receitas/Macarrao.html>
+        <img src=Imagens/molhobranco.jpg alt="Molho branco">
+        <div class="recipe-body">
+          <h2>Molho branco para macarrão</h2>
+          <p class="meta">⏱ 40 min • rende 1 panela</p>
+          <p class="desc">Uma cremosidade incrível e sabor único</p>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a class="card recipe-card" href=receitas/linguica.html>
+        <img src=Imagens/Choripan.jpg alt="Pão com linguiça">
+        <div class="recipe-body">
+          <h2>Pão com linguiça e queijo (choripan)</h2>
+          <p class="meta">⏱ 20 min • rende 8 porções</p>
+          <p class="desc">Essa receita vai ser o show do seu churrasco</p>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a class="card recipe-card" href=receitas/Crepioca.html>
+        <img src=Imagens/Crepioca.jpg alt="Crepioca">
+        <div class="recipe-body">
+          <h2>Crepioca</h2>
+          <p class="meta">⏱ 15 min • rende 1 porção</p>
+          <p class="desc">Perfeita para encaixar em qualquer rotina e dieta</p>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a class="card recipe-card" href=receitas/Strogonoff.html>
+        <img src=Imagens/estrogonofe.jpg alt="Estrogonofe">
+        <div class="recipe-body">
+          <h2>Estrogonofe de respeito</h2>
+          <p class="meta">⏱ 40 min • rende 1 panela</p>
+          <p class="desc">Um clássico que todo mundo adora :3</p>
+        </div>
+      </a>
+    </section>
+    <section class="form-section container" aria-labelledby="sugestoes-titulo">
+  <h2 id="sugestoes-titulo">Tem uma sugestão pra esta página?</h2>
+  <p class="form-hint">Conte o que você gostaria de ver por aqui. Responderemos se você deixar um e-mail.</p>
+
+  <form action="#" method="post" role="form" aria-describedby="sugestoes-hint">
+    <input type="hidden" name="page" value="sugestoes-gerais">
+
+    <div class="form-row">
+      <label for="nome-sug">Seu nome</label>
+      <input id="nome-sug" name="nome" type="text" placeholder="Ex.: Ana" minlength="2" maxlength="60">
+    </div>
+
+    <div class="form-row">
+      <label for="email-sug">Seu e-mail (opcional)</label>
+      <input id="email-sug" name="email" type="email" placeholder="voce@exemplo.com">
+    </div>
+
+    <div class="form-row">
+      <label for="mensagem-sug">Sugestão *</label>
+      <textarea id="mensagem-sug" name="mensagem" rows="5" required
+                placeholder="Escreva sua ideia, melhoria ou correção..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Enviar sugestão</button>
+    </div>
+  </form>
+</section>
+<div class="back-home">
+  <a href="index.html" class="btn-voltar">← Voltar para a página inicial</a>
+</div>
+
+  </main>
+
+  <!-- Cabeçalho do site -->
+  <footer>
+    <p>© 2025 Receitinhas do Gussug Oficial</p>
+  </footer>
+  <!-- Scripts das páginas -->
+<script src="js/search.js"></script>
+<script src="js/acessibilidade.js" defer></script>
+<script src="js/theme.js" defer></script>
+<script src="js/auth-nav.js" defer></script>
+</body>
+</html>

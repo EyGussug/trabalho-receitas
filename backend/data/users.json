@@ -1,0 +1,29 @@
+[
+  {
+    "id": "b014988d-5768-4c3f-b706-41b9e5b1750d",
+    "name": "Administrador",
+    "email": "admin@gussug.local",
+    "role": "admin",
+    "passwordHash": "$2b$10$rgV6apR4LyEbXRN0sCqopObuP3ALhyDyvpA6M9xN4tsCDPTxhAw2G",
+    "createdAt": "2025-10-05T03:37:18.447Z",
+    "updatedAt": "2025-10-05T03:37:18.448Z"
+  },
+  {
+    "id": "0fd4f8f6-5d29-4fcb-83ec-d496d519e4f0",
+    "name": "Ana",
+    "email": "ana@example.com",
+    "role": "user",
+    "passwordHash": "$2b$10$Uphvg4b2YtIGNzZCOaXLD.K1CQs7z9ZW5abcjocF95NjuxZFgkbtS",
+    "createdAt": "2025-10-05T03:52:18.163Z",
+    "updatedAt": "2025-10-05T03:52:18.163Z"
+  },
+  {
+    "id": "3f7e0ca9-1e77-4558-a0d5-5936e6ba33fd",
+    "name": "Ababa",
+    "email": "abuble@qwe.local",
+    "role": "user",
+    "passwordHash": "$2b$10$F/rpLSE10c3b8dg0/ugN5.d8gIrPrw0U8LFR1nAmxo988t1EK0x.q",
+    "createdAt": "2025-10-05T22:32:41.866Z",
+    "updatedAt": "2025-10-05T22:32:41.866Z"
+  }
+]

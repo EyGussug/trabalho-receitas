@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Redefinir senha — Receitinhas do Gussug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="container auth-wrapper">
+  <h2>Redefinir senha</h2>
+  <p>Defina sua nova senha abaixo.</p>
+
+  <form id="form-reset" novalidate>
+    <div class="form-row">
+      <label for="reset-pass">Nova senha *</label>
+      <input id="reset-pass" type="password" minlength="6" required placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+    </div>
+    <div class="form-row">
+      <label for="reset-pass2">Confirmar senha *</label>
+      <input id="reset-pass2" type="password" minlength="6" required autocomplete="new-password">
+    </div>
+    <div class="form-actions">
+      <button class="btn" type="submit">Salvar nova senha</button>
+    </div>
+    <div id="reset-feedback" class="alert" hidden></div>
+  </form>
+
+  <p class="auth-hint"><a href="login.html?stay=1">Voltar ao login</a></p>
+
+  <script src="reset.js" defer></script>
+</body>
+</html>
